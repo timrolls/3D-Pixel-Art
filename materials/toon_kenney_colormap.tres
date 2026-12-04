@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dduserhy06q4r"]
 
 [ext_resource type="Shader" uid="uid://b8hlf25s2uvia" path="res://shaders/toon.gdshader" id="1_toon"]
 [ext_resource type="Texture2D" uid="uid://ynookqcli328" path="res://assets/models/kenney_hexagon_kit/GLB format/Textures/colormap.png" id="2_colormap"]
@@ -8,11 +8,21 @@ render_priority = 0
 shader = ExtResource("1_toon")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/albedo_texture = ExtResource("2_colormap")
+shader_parameter/clamp_diffuse_to_max = false
 shader_parameter/cuts = 3
 shader_parameter/wrap = 0.0
 shader_parameter/steepness = 1.0
 shader_parameter/use_attenuation = true
+shader_parameter/use_dither = true
+shader_parameter/dither_pattern = 0
+shader_parameter/dither_size = 1
+shader_parameter/dither_width = 0.5
 shader_parameter/use_specular = false
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 16.0
 shader_parameter/use_rim = false
+shader_parameter/rim_width = 4.00000019
+shader_parameter/rim_color = Color(1, 1, 1, 1)
 shader_parameter/use_ramp = false
 shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01

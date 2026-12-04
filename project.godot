@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="3D Pixel Art Test"
-run/main_scene="uid://by40aeu28onv6"
+run/main_scene="uid://c5h36g7kabyk"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

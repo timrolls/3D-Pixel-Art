@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c5h36g7kabyk"]
 
 [ext_resource type="Material" uid="uid://bl4dq5q11llc5" path="res://materials/edge_post.tres" id="1_edge"]
-[ext_resource type="Material" path="res://materials/toon_pink.tres" id="2_pink"]
-[ext_resource type="Material" path="res://materials/toon_orange.tres" id="3_orange"]
-[ext_resource type="Material" path="res://materials/toon_blue.tres" id="4_blue"]
+[ext_resource type="Material" uid="uid://b7b8hh2a51q5q" path="res://materials/toon_pink.tres" id="2_pink"]
+[ext_resource type="Material" uid="uid://be2ofba15n8ih" path="res://materials/toon_orange.tres" id="3_orange"]
+[ext_resource type="Material" uid="uid://rdfncw1opdsh" path="res://materials/toon_blue.tres" id="4_blue"]
 [ext_resource type="Shader" uid="uid://b8hlf25s2uvia" path="res://shaders/toon.gdshader" id="4_yoca7"]
-[ext_resource type="Material" path="res://materials/toon_red.tres" id="5_red"]
-[ext_resource type="Material" path="res://materials/toon_floor.tres" id="6_floor"]
+[ext_resource type="Material" uid="uid://1qjq0mmm6t31" path="res://materials/toon_red.tres" id="5_red"]
+[ext_resource type="Material" uid="uid://c074pakav5iay" path="res://materials/toon_floor.tres" id="6_floor"]
 [ext_resource type="Script" uid="uid://11s1ua0jves3" path="res://scripts/pixel_snap_camera.gd" id="7_snap"]
 
 [sub_resource type="Environment" id="Environment_teuyo"]
@@ -23,6 +23,8 @@ size = Vector2(2, 2)
 
 [sub_resource type="TorusMesh" id="TorusMesh_6v32k"]
 
+[sub_resource type="PrismMesh" id="PrismMesh_yoca7"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3oiml"]
 render_priority = 0
 shader = ExtResource("4_yoca7")
@@ -32,6 +34,10 @@ shader_parameter/cuts = 3
 shader_parameter/wrap = 0.0
 shader_parameter/steepness = 1.0
 shader_parameter/use_attenuation = true
+shader_parameter/use_dither = false
+shader_parameter/dither_pattern = 0
+shader_parameter/dither_size = 1
+shader_parameter/dither_width = 0.35
 shader_parameter/use_specular = true
 shader_parameter/specular_strength = 1.0
 shader_parameter/specular_shininess = 16.0
@@ -158,7 +164,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig" unique_id=1596030742 node_paths=PackedStringArray("container")]
-transform = Transform3D(1, 0, 0, 0, 0.97035956, 0.24166575, 0, -0.24166575, 0.97035956, -1.1920929e-07, 1.8762181, 4.312187)
+transform = Transform3D(1, 0, 0, 0, 0.97035956, 0.24166575, 0, -0.24166575, 0.97035956, -1.1920929e-07, 1.2690382, 3.961632)
 projection = 1
 size = 4.0
 far = 200.0
@@ -174,8 +180,13 @@ mesh = SubResource("QuadMesh_6v32k")
 [node name="Meshes" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=830105802]
 
 [node name="Torus" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=554183554]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.08738208, 0.5, -1.5339918)
+transform = Transform3D(1, 0, 0, 0, 0.6461405, 0.76321846, 0, -0.76321846, 0.6461405, -0.08738208, 0.61120605, -0.99688244)
 mesh = SubResource("TorusMesh_6v32k")
+surface_material_override/0 = ExtResource("2_pink")
+
+[node name="Torus2" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=2138701923]
+transform = Transform3D(0.8221104, 0.56932807, 2.488612e-08, 0, -4.371139e-08, 1, 0.56932807, -0.8221104, -3.593559e-08, -0.08738208, 0.48779297, 0.5566454)
+mesh = SubResource("PrismMesh_yoca7")
 surface_material_override/0 = ExtResource("2_pink")
 
 [node name="Cylinder" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=961934180]

@@ -1,0 +1,400 @@
+[gd_scene format=3 uid="uid://by40aeu28onv6"]
+
+[ext_resource type="Material" uid="uid://bl4dq5q11llc5" path="res://materials/edge_post.tres" id="1_edge"]
+[ext_resource type="Script" uid="uid://11s1ua0jves3" path="res://scripts/pixel_snap_camera.gd" id="2_snap"]
+[ext_resource type="PackedScene" uid="uid://bgom84c6xbubc" path="res://assets/models/kenney_hexagon_kit/GLB format/building-castle.glb" id="10_building_castle"]
+[ext_resource type="PackedScene" uid="uid://mhkcqbva084e" path="res://assets/models/kenney_hexagon_kit/GLB format/building-farm.glb" id="12_building_farm"]
+[ext_resource type="PackedScene" uid="uid://cf04pee38nllo" path="res://assets/models/kenney_hexagon_kit/GLB format/building-house.glb" id="13_building_house"]
+[ext_resource type="PackedScene" uid="uid://dn8dtuu1tddp5" path="res://assets/models/kenney_hexagon_kit/GLB format/building-market.glb" id="14_building_market"]
+[ext_resource type="PackedScene" uid="uid://cpdmjebrn02sb" path="res://assets/models/kenney_hexagon_kit/GLB format/building-mill.glb" id="15_building_mill"]
+[ext_resource type="PackedScene" uid="uid://o2ffxkhjo3x1" path="res://assets/models/kenney_hexagon_kit/GLB format/building-mine.glb" id="16_building_mine"]
+[ext_resource type="PackedScene" uid="uid://khcye2v8nv07" path="res://assets/models/kenney_hexagon_kit/GLB format/building-sheep.glb" id="18_building_sheep"]
+[ext_resource type="PackedScene" uid="uid://jjttxk44707c" path="res://assets/models/kenney_hexagon_kit/GLB format/building-tower.glb" id="19_building_tower"]
+[ext_resource type="PackedScene" uid="uid://c8ni78q8w4h50" path="res://assets/models/kenney_hexagon_kit/GLB format/building-village.glb" id="20_building_village"]
+[ext_resource type="PackedScene" uid="uid://77680fb8q5t0" path="res://assets/models/kenney_hexagon_kit/GLB format/building-wizard-tower.glb" id="21_building_wizard_tower"]
+[ext_resource type="PackedScene" uid="uid://b21lsbdirgjyg" path="res://assets/models/kenney_hexagon_kit/GLB format/grass-forest.glb" id="22_grass_forest"]
+[ext_resource type="PackedScene" uid="uid://06ye7pxsj3d7" path="res://assets/models/kenney_hexagon_kit/GLB format/grass-hill.glb" id="23_grass_hill"]
+[ext_resource type="PackedScene" uid="uid://hpnb0gg7afnb" path="res://assets/models/kenney_hexagon_kit/GLB format/sand.glb" id="24_sand"]
+[ext_resource type="PackedScene" uid="uid://drkgybw8mvtlh" path="res://assets/models/kenney_hexagon_kit/GLB format/sand-rocks.glb" id="25_sand_rocks"]
+[ext_resource type="PackedScene" uid="uid://6i4ff64ucjkn" path="res://assets/models/kenney_hexagon_kit/GLB format/stone-hill.glb" id="26_stone_hill"]
+[ext_resource type="PackedScene" uid="uid://suauss62kxqo" path="res://assets/models/kenney_hexagon_kit/GLB format/stone-mountain.glb" id="27_stone_mountain"]
+[ext_resource type="PackedScene" uid="uid://erfuav3tev3o" path="res://assets/models/kenney_hexagon_kit/GLB format/stone-rocks.glb" id="28_stone_rocks"]
+[ext_resource type="PackedScene" uid="uid://b066us84xvoju" path="res://assets/models/kenney_hexagon_kit/GLB format/unit-ship.glb" id="29_unit_ship"]
+[ext_resource type="PackedScene" uid="uid://ipoeres3xjaa" path="res://assets/models/kenney_hexagon_kit/GLB format/unit-ship-large.glb" id="30_unit_ship_large"]
+[ext_resource type="PackedScene" uid="uid://cofmtbu5mcovn" path="res://assets/models/kenney_hexagon_kit/GLB format/water.glb" id="32_water"]
+[ext_resource type="PackedScene" uid="uid://eknq7yeqqjc8" path="res://assets/models/kenney_hexagon_kit/GLB format/water-rocks.glb" id="34_water_rocks"]
+
+[sub_resource type="Environment" id="Environment_hex"]
+background_mode = 1
+background_color = Color(0.03, 0.04, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.12, 0.15, 0.35, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_edge"]
+material = ExtResource("1_edge")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.5235988, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraRig:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pan"]
+resource_name = "camera_pan"
+length = 8.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(-1.5, 0, 0.5), Vector3(1.5, 0, -0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_rotate"]
+resource_name = "camera_rotate"
+length = 10.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.5235988, 0, 0), Vector3(-0.5235988, 6.2831855, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t7ryy"]
+resource_name = "camera_rotate_slow"
+length = 60.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.5235988, 0, 0), Vector3(-0.5235988, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cam"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"camera_pan": SubResource("Animation_pan"),
+&"camera_rotate": SubResource("Animation_rotate"),
+&"camera_rotate_slow": SubResource("Animation_t7ryy")
+}
+
+[sub_resource type="Animation" id="Animation_daynight"]
+resource_name = "day_night"
+length = 24.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunOrbit/SunPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.5707964, 0, 0), Vector3(-4.712389, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SunOrbit/SunPivot/Sun:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6, 7, 9, 12, 15, 17, 18, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0, 0.6, 1.0, 1.25, 1.0, 0.6, 0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SunOrbit/SunPivot/Sun:light_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 6, 7, 9, 12, 15, 17, 18, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.4, 0.25, 1), Color(1, 0.4, 0.25, 1), Color(1, 0.6, 0.35, 1), Color(1, 0.9, 0.75, 1), Color(1, 0.97, 0.9, 1), Color(1, 0.9, 0.75, 1), Color(1, 0.55, 0.3, 1), Color(0.9, 0.35, 0.3, 1), Color(1, 0.4, 0.25, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SunOrbit/SunPivot/Moon:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.5, 6.5, 17.5, 18.5, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.35, 0.3, 0, 0, 0.3, 0.35]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WorldEnvironment:environment:ambient_light_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5, 6.5, 12, 17.5, 19, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.12, 0.15, 0.35, 1), Color(0.2, 0.18, 0.4, 1), Color(0.5, 0.38, 0.5, 1), Color(0.55, 0.65, 0.8, 1), Color(0.55, 0.38, 0.45, 1), Color(0.2, 0.18, 0.4, 1), Color(0.12, 0.15, 0.35, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WorldEnvironment:environment:background_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5, 6.5, 9, 12, 15, 17.5, 19, 20, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.03, 0.04, 0.12, 1), Color(0.22, 0.14, 0.3, 1), Color(0.85, 0.55, 0.45, 1), Color(0.45, 0.65, 0.9, 1), Color(0.4, 0.65, 0.95, 1), Color(0.45, 0.65, 0.9, 1), Color(0.9, 0.5, 0.35, 1), Color(0.25, 0.12, 0.3, 1), Color(0.05, 0.05, 0.15, 1), Color(0.03, 0.04, 0.12, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_daynight"]
+_data = {
+&"day_night": SubResource("Animation_daynight")
+}
+
+[node name="HexTest" type="Node" unique_id=1858622169]
+
+[node name="PixelViewportContainer" type="SubViewportContainer" parent="." unique_id=939000694]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
+
+[node name="PixelViewport" type="SubViewport" parent="PixelViewportContainer" unique_id=1958581026]
+handle_input_locally = false
+size = Vector2i(644, 364)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="PixelViewportContainer/PixelViewport" unique_id=2144135527]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PixelViewportContainer/PixelViewport/World" unique_id=1598774114]
+environment = SubResource("Environment_hex")
+
+[node name="SunOrbit" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=1459685308]
+transform = Transform3D(0.9063078, 0.4226183, 0, -0.4226183, 0.9063078, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SunPivot" type="Node3D" parent="PixelViewportContainer/PixelViewport/World/SunOrbit" unique_id=1495274670]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="Sun" type="DirectionalLight3D" parent="PixelViewportContainer/PixelViewport/World/SunOrbit/SunPivot" unique_id=1500131941]
+light_color = Color(1, 0.4, 0.25, 1)
+light_energy = 0.0
+shadow_enabled = true
+shadow_blur = 0.0
+directional_shadow_max_distance = 30.0
+
+[node name="Moon" type="DirectionalLight3D" parent="PixelViewportContainer/PixelViewport/World/SunOrbit/SunPivot" unique_id=1111714772]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+light_color = Color(0.55, 0.65, 1, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="CameraRig" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=1326634133]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig" unique_id=1647006073 node_paths=PackedStringArray("container")]
+transform = Transform3D(1, 0, 0, 0, 0.97035956, 0.24166575, 0, -0.24166575, 0.97035956, -1.1920929e-07, 0.71818566, 3.0664935)
+projection = 1
+size = 4.0
+far = 200.0
+script = ExtResource("2_snap")
+container = NodePath("../../../..")
+
+[node name="EdgeQuad" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D" unique_id=1397748222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_edge")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PixelViewportContainer/PixelViewport/World" unique_id=30530393]
+libraries/ = SubResource("AnimationLibrary_cam")
+
+[node name="DayNightPlayer" type="AnimationPlayer" parent="PixelViewportContainer/PixelViewport/World" unique_id=528631439]
+libraries/ = SubResource("AnimationLibrary_daynight")
+autoplay = &"day_night"
+speed_scale = 0.5
+
+[node name="Tiles" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=71465356]
+
+[node name="Tile_m3_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=853504794 instance=ExtResource("34_water_rocks")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -3, 0, 0)
+
+[node name="Tile_m3_1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=745151690 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0.866025)
+
+[node name="Tile_m3_2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1773153129 instance=ExtResource("32_water")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -2, 0, 1.73205)
+
+[node name="Tile_m2_m1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=264373677 instance=ExtResource("34_water_rocks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -0.866025)
+
+[node name="Tile_m2_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=456401958 instance=ExtResource("23_grass_hill")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -2, 0, 0)
+
+[node name="Tile_m2_1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=2070281487 instance=ExtResource("22_grass_forest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0.866025)
+
+[node name="Tile_m2_2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1745055111 instance=ExtResource("18_building_sheep")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1.73205)
+
+[node name="Tile_m2_3" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1336353776 instance=ExtResource("32_water")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -0.5, 0, 2.59808)
+
+[node name="Tile_m1_m2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1820663078 instance=ExtResource("32_water")]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -2, 0, -1.73205)
+
+[node name="Tile_m1_m1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=289242314 instance=ExtResource("19_building_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -0.866025)
+
+[node name="Tile_m1_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1172328546 instance=ExtResource("22_grass_forest")]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -1, 0, 0)
+
+[node name="Tile_m1_1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=910749177 instance=ExtResource("13_building_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.866025)
+
+[node name="Tile_m1_2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=923696866 instance=ExtResource("25_sand_rocks")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 0, 0, 1.73205)
+
+[node name="Tile_m1_3" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1345095714 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 2.59808)
+
+[node name="Tile_0_m3" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=103357392 instance=ExtResource("32_water")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -1.5, 0, -2.59808)
+
+[node name="Tile_0_m2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=169695280 instance=ExtResource("16_building_mine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.73205)
+
+[node name="Tile_0_m1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=817148657 instance=ExtResource("27_stone_mountain")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -0.5, 0, -0.866025)
+
+[node name="Tile_0_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=115543611 instance=ExtResource("10_building_castle")]
+
+[node name="Tile_0_1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=869430879 instance=ExtResource("15_building_mill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.866025)
+
+[node name="Tile_0_2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1960429538 instance=ExtResource("24_sand")]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, 1, 0, 1.73205)
+
+[node name="Tile_1_m3" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=475458487 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -2.59808)
+
+[node name="Tile_1_m2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1744529673 instance=ExtResource("28_stone_rocks")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 0, 0, -1.73205)
+
+[node name="Tile_1_m1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=450972188 instance=ExtResource("14_building_market")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.866025)
+
+[node name="Tile_1_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1086646446 instance=ExtResource("12_building_farm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Tile_1_1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1692997980 instance=ExtResource("20_building_village")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.866025)
+
+[node name="Tile_1_2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=2063176381 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.73205)
+
+[node name="Tile_2_m3" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1425848995 instance=ExtResource("32_water")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 0.5, 0, -2.59808)
+
+[node name="Tile_2_m2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1531244757 instance=ExtResource("26_stone_hill")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 1, 0, -1.73205)
+
+[node name="Tile_2_m1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1409290313 instance=ExtResource("21_building_wizard_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -0.866025)
+
+[node name="Tile_2_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1284078310 instance=ExtResource("22_grass_forest")]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, 2, 0, 0)
+
+[node name="Tile_2_1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1127106482 instance=ExtResource("32_water")]
+transform = Transform3D(-1, 0, -1.22465e-16, 0, 1, 0, 1.22465e-16, 0, -1, 2.5, 0, 0.866025)
+
+[node name="Tile_3_m2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1904570215 instance=ExtResource("34_water_rocks")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 2, 0, -1.73205)
+
+[node name="Tile_3_m1" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1143567873 instance=ExtResource("34_water_rocks")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 2.5, 0, -0.866025)
+
+[node name="Tile_3_0" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1312445925 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="water2" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=2030640166 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2.59808)
+
+[node name="water3" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=861463311 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 2.59808)
+
+[node name="water4" parent="PixelViewportContainer/PixelViewport/World/Tiles" unique_id=1973913836 instance=ExtResource("32_water")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2.59808)
+
+[node name="Props" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=555183969]
+
+[node name="UnitShip0" parent="PixelViewportContainer/PixelViewport/World/Props" unique_id=705454535 instance=ExtResource("29_unit_ship")]
+transform = Transform3D(-0.90315, 0, 0.429325, 0, 1, 0, -0.429325, 0, -0.90315, -2.5, 0.1, 0.866025)
+
+[node name="UnitShipLarge1" parent="PixelViewportContainer/PixelViewport/World/Props" unique_id=967228806 instance=ExtResource("30_unit_ship_large")]
+transform = Transform3D(-0.929838, 0, 0.367968, 0, 1, 0, -0.367968, 0, -0.929838, 0.5, 0.1, 2.59808)
+
+[node name="UnitShip2" parent="PixelViewportContainer/PixelViewport/World/Props" unique_id=1238353412 instance=ExtResource("29_unit_ship")]
+transform = Transform3D(-0.416336, 0, 0.909211, 0, 1, 0, -0.909211, 0, -0.416336, 0.5, 0.1, -2.59808)

@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://c5h36g7kabyk"]
+
+[ext_resource type="Material" uid="uid://bl4dq5q11llc5" path="res://materials/edge_post.tres" id="1_edge"]
+[ext_resource type="Material" path="res://materials/toon_pink.tres" id="2_pink"]
+[ext_resource type="Material" path="res://materials/toon_orange.tres" id="3_orange"]
+[ext_resource type="Material" path="res://materials/toon_blue.tres" id="4_blue"]
+[ext_resource type="Shader" uid="uid://b8hlf25s2uvia" path="res://shaders/toon.gdshader" id="4_yoca7"]
+[ext_resource type="Material" path="res://materials/toon_red.tres" id="5_red"]
+[ext_resource type="Material" path="res://materials/toon_floor.tres" id="6_floor"]
+[ext_resource type="Script" uid="uid://11s1ua0jves3" path="res://scripts/pixel_snap_camera.gd" id="7_snap"]
+
+[sub_resource type="Environment" id="Environment_teuyo"]
+background_mode = 1
+background_color = Color(0.08, 0.12, 0.3, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.3, 0.55, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_6v32k"]
+material = ExtResource("1_edge")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="TorusMesh" id="TorusMesh_6v32k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3oiml"]
+render_priority = 0
+shader = ExtResource("4_yoca7")
+shader_parameter/albedo = Color(0.4509804, 0.47843137, 1, 1)
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = true
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 16.0
+shader_parameter/use_rim = true
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_teuyo"]
+material = SubResource("ShaderMaterial_3oiml")
+
+[sub_resource type="BoxMesh" id="BoxMesh_teuyo"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_teuyo"]
+
+[sub_resource type="Animation" id="Animation_3oiml"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.5235988, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraRig:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pan"]
+resource_name = "camera_pan"
+length = 8.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(-1.5, 0, 0.5), Vector3(1.5, 0, -0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_fri1n"]
+resource_name = "camera_rotate"
+length = 10.0
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraRig:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.5235988, 0, 0), Vector3(-0.5235988, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1erdr"]
+_data = {
+&"RESET": SubResource("Animation_3oiml"),
+&"camera_pan": SubResource("Animation_pan"),
+&"camera_rotate": SubResource("Animation_fri1n")
+}
+
+[node name="BasicTest" type="Node" unique_id=675410339]
+
+[node name="PixelViewportContainer" type="SubViewportContainer" parent="." unique_id=1503582266]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
+
+[node name="PixelViewport" type="SubViewport" parent="PixelViewportContainer" unique_id=844890162]
+handle_input_locally = false
+size = Vector2i(644, 364)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="PixelViewportContainer/PixelViewport" unique_id=529398711]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PixelViewportContainer/PixelViewport/World" unique_id=2042664452]
+environment = SubResource("Environment_teuyo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=84814357]
+transform = Transform3D(0.3358305, 0.6675413, -0.66453475, 0, 0.705509, 0.70870095, 0.9419224, -0.2380034, 0.23693144, 0, 0, 0)
+light_energy = 0.8
+
+[node name="OmniLight3D" type="OmniLight3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=2118864694]
+transform = Transform3D(0.3358305, 0.6675413, -0.66453475, 0, 0.705509, 0.70870095, 0.9419224, -0.2380034, 0.23693144, 0, 2.5881844, 0)
+light_energy = 2.0
+light_volumetric_fog_energy = 3.0
+shadow_enabled = true
+
+[node name="CameraRig" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=438295904]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig" unique_id=1596030742 node_paths=PackedStringArray("container")]
+transform = Transform3D(1, 0, 0, 0, 0.97035956, 0.24166575, 0, -0.24166575, 0.97035956, -1.1920929e-07, 1.8762181, 4.312187)
+projection = 1
+size = 4.0
+far = 200.0
+script = ExtResource("7_snap")
+container = NodePath("../../../..")
+
+[node name="EdgeQuad" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D" unique_id=723761052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_6v32k")
+
+[node name="Meshes" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=830105802]
+
+[node name="Torus" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=554183554]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.08738208, 0.5, -1.5339918)
+mesh = SubResource("TorusMesh_6v32k")
+surface_material_override/0 = ExtResource("2_pink")
+
+[node name="Cylinder" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=961934180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9967048, 0.5, 0)
+mesh = SubResource("CylinderMesh_teuyo")
+surface_material_override/0 = ExtResource("3_orange")
+
+[node name="Box" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=300440444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1118433, 0.5, 0)
+mesh = SubResource("BoxMesh_teuyo")
+surface_material_override/0 = ExtResource("4_blue")
+
+[node name="Box2" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=70441340]
+transform = Transform3D(0.394726, 0, -0.30690616, 0, 0.5, 0, 0.30690616, 0, 0.394726, 1.1118433, 1.2526587, 0)
+mesh = SubResource("BoxMesh_teuyo")
+surface_material_override/0 = ExtResource("5_red")
+
+[node name="Floor" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/Meshes" unique_id=582698574]
+transform = Transform3D(15, 0, 0, 0, -6.556708e-07, 15, 0, -15, -6.556708e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_teuyo")
+surface_material_override/0 = ExtResource("6_floor")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PixelViewportContainer/PixelViewport/World" unique_id=858437671]
+libraries/ = SubResource("AnimationLibrary_1erdr")
+autoplay = &"camera_rotate"

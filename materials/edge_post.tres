@@ -6,10 +6,10 @@
 render_priority = 0
 shader = ExtResource("1_edge")
 shader_parameter/outlines_enabled = true
-shader_parameter/outline_strength = 0.6000000285
+shader_parameter/outline_strength = 0.4
 shader_parameter/depth_threshold = 0.2
 shader_parameter/highlights_enabled = true
-shader_parameter/highlight_strength = 0.6000000285
+shader_parameter/highlight_strength = 0.2
 shader_parameter/highlight_desaturate = 0.5
 shader_parameter/normal_threshold = 0.2
 shader_parameter/normal_edge_bias = Vector3(1, 1, 1)

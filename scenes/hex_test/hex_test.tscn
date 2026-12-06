@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://ipoeres3xjaa" path="res://assets/models/kenney_hexagon_kit/GLB format/unit-ship-large.glb" id="30_unit_ship_large"]
 [ext_resource type="PackedScene" uid="uid://cofmtbu5mcovn" path="res://assets/models/kenney_hexagon_kit/GLB format/water.glb" id="32_water"]
 [ext_resource type="PackedScene" uid="uid://eknq7yeqqjc8" path="res://assets/models/kenney_hexagon_kit/GLB format/water-rocks.glb" id="34_water_rocks"]
+[ext_resource type="Script" path="res://scripts/pixel_art_toggle.gd" id="toggle_script"]
+[ext_resource type="Script" path="res://scripts/edge_light_feed.gd" id="edge_light_script"]
 
 [sub_resource type="Environment" id="Environment_hex"]
 background_mode = 1
@@ -100,7 +102,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_t7ryy"]
 resource_name = "camera_rotate_slow"
-length = 90.0
+length = 30.0
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
@@ -110,7 +112,7 @@ tracks/0/path = NodePath("CameraRig:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 90),
+"times": PackedFloat32Array(0, 30),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-0.5235988, 0, 0), Vector3(-0.5235988, 6.2831855, 0)]
@@ -126,7 +128,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_daynight"]
 resource_name = "day_night"
-length = 90.0
+length = 30.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -135,7 +137,7 @@ tracks/0/path = NodePath("SunOrbit/SunPivot:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 90),
+"times": PackedFloat32Array(0, 30),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(1.5707964, 0, 0), Vector3(-4.712389, 0, 0)]
@@ -147,7 +149,7 @@ tracks/1/path = NodePath("SunOrbit/SunPivot/Sun:light_energy")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 22.5, 26.25, 33.75, 45, 56.25, 63.75, 67.5, 90),
+"times": PackedFloat32Array(0, 7.5, 8.75, 11.25, 15, 18.75, 21.25, 22.5, 30),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0, 0, 0.6, 1.0, 1.25, 1.0, 0.6, 0, 0]
@@ -159,7 +161,7 @@ tracks/2/path = NodePath("SunOrbit/SunPivot/Sun:light_color")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 22.5, 26.25, 33.75, 45, 56.25, 63.75, 67.5, 90),
+"times": PackedFloat32Array(0, 7.5, 8.75, 11.25, 15, 18.75, 21.25, 22.5, 30),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 0.4, 0.25, 1), Color(1, 0.4, 0.25, 1), Color(1, 0.6, 0.35, 1), Color(1, 0.9, 0.75, 1), Color(1, 0.97, 0.9, 1), Color(1, 0.9, 0.75, 1), Color(1, 0.55, 0.3, 1), Color(0.9, 0.35, 0.3, 1), Color(1, 0.4, 0.25, 1)]
@@ -171,7 +173,7 @@ tracks/3/path = NodePath("SunOrbit/SunPivot/Moon:light_energy")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 20.625, 24.375, 65.625, 69.375, 90),
+"times": PackedFloat32Array(0, 6.875, 8.125, 21.875, 23.125, 30),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.35, 0.3, 0, 0, 0.3, 0.35]
@@ -183,7 +185,7 @@ tracks/4/path = NodePath("WorldEnvironment:environment:ambient_light_color")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 18.75, 24.375, 45, 65.625, 71.25, 90),
+"times": PackedFloat32Array(0, 6.25, 8.125, 15, 21.875, 23.75, 30),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(0.12, 0.15, 0.35, 1), Color(0.2, 0.18, 0.4, 1), Color(0.5, 0.38, 0.5, 1), Color(0.55, 0.65, 0.8, 1), Color(0.55, 0.38, 0.45, 1), Color(0.2, 0.18, 0.4, 1), Color(0.12, 0.15, 0.35, 1)]
@@ -195,7 +197,7 @@ tracks/5/path = NodePath("WorldEnvironment:environment:background_color")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 18.75, 24.375, 33.75, 45, 56.25, 65.625, 71.25, 75, 90),
+"times": PackedFloat32Array(0, 6.25, 8.125, 11.25, 15, 18.75, 21.875, 23.75, 25, 30),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(0.03, 0.04, 0.12, 1), Color(0.22, 0.14, 0.3, 1), Color(0.85, 0.55, 0.45, 1), Color(0.45, 0.65, 0.9, 1), Color(0.4, 0.65, 0.95, 1), Color(0.45, 0.65, 0.9, 1), Color(0.9, 0.5, 0.35, 1), Color(0.25, 0.12, 0.3, 1), Color(0.05, 0.05, 0.15, 1), Color(0.03, 0.04, 0.12, 1)]
@@ -223,6 +225,7 @@ stretch = true
 stretch_shrink = 2
 
 [node name="PixelViewport" type="SubViewport" parent="PixelViewportContainer" unique_id=1958581026]
+own_world_3d = true
 handle_input_locally = false
 size = Vector2i(644, 364)
 render_target_update_mode = 4
@@ -271,11 +274,13 @@ far = 200.0
 script = ExtResource("2_snap")
 container = NodePath("../../../..")
 
-[node name="EdgeQuad" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D" unique_id=1397748222]
+[node name="EdgeQuad" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D" unique_id=1397748222 node_paths=PackedStringArray("lights")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_edge")
+script = ExtResource("edge_light_script")
+lights = [NodePath("../../../SunOrbit/SunPivot/Sun"), NodePath("../../../SunOrbit/SunPivot/Moon")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PixelViewportContainer/PixelViewport/World" unique_id=30530393]
 libraries/ = SubResource("AnimationLibrary_cam")
@@ -407,3 +412,10 @@ transform = Transform3D(-0.929838, 0, 0.367968, 0, 1, 0, -0.367968, 0, -0.929838
 
 [node name="UnitShip2" parent="PixelViewportContainer/PixelViewport/World/Props" unique_id=1238353412 instance=ExtResource("29_unit_ship")]
 transform = Transform3D(-0.416336, 0, 0.909211, 0, 1, 0, -0.909211, 0, -0.416336, 0.5, 0.1, -2.59808)
+
+[node name="PixelArtToggle" type="Node" parent="." unique_id=1709357599 node_paths=PackedStringArray("container", "camera", "edge_quad")]
+unique_name_in_owner = true
+script = ExtResource("toggle_script")
+container = NodePath("../PixelViewportContainer")
+camera = NodePath("../PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D")
+edge_quad = NodePath("../PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D/EdgeQuad")

@@ -8,6 +8,8 @@
 [ext_resource type="Material" uid="uid://1qjq0mmm6t31" path="res://materials/toon_red.tres" id="5_red"]
 [ext_resource type="Material" uid="uid://c074pakav5iay" path="res://materials/toon_floor.tres" id="6_floor"]
 [ext_resource type="Script" uid="uid://11s1ua0jves3" path="res://scripts/pixel_snap_camera.gd" id="7_snap"]
+[ext_resource type="Script" path="res://scripts/pixel_art_toggle.gd" id="toggle_script"]
+[ext_resource type="Script" path="res://scripts/edge_light_feed.gd" id="edge_light_script"]
 
 [sub_resource type="Environment" id="Environment_teuyo"]
 background_mode = 1
@@ -141,6 +143,7 @@ stretch = true
 stretch_shrink = 2
 
 [node name="PixelViewport" type="SubViewport" parent="PixelViewportContainer" unique_id=844890162]
+own_world_3d = true
 handle_input_locally = false
 size = Vector2i(644, 364)
 render_target_update_mode = 4
@@ -171,11 +174,13 @@ far = 200.0
 script = ExtResource("7_snap")
 container = NodePath("../../../..")
 
-[node name="EdgeQuad" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D" unique_id=723761052]
+[node name="EdgeQuad" type="MeshInstance3D" parent="PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D" unique_id=723761052 node_paths=PackedStringArray("lights")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_6v32k")
+script = ExtResource("edge_light_script")
+lights = [NodePath("../../../DirectionalLight3D")]
 
 [node name="Meshes" type="Node3D" parent="PixelViewportContainer/PixelViewport/World" unique_id=830105802]
 
@@ -212,3 +217,10 @@ surface_material_override/0 = ExtResource("6_floor")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PixelViewportContainer/PixelViewport/World" unique_id=858437671]
 libraries/ = SubResource("AnimationLibrary_1erdr")
 autoplay = &"camera_rotate"
+
+[node name="PixelArtToggle" type="Node" parent="." unique_id=1827565260 node_paths=PackedStringArray("container", "camera", "edge_quad")]
+unique_name_in_owner = true
+script = ExtResource("toggle_script")
+container = NodePath("../PixelViewportContainer")
+camera = NodePath("../PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D")
+edge_quad = NodePath("../PixelViewportContainer/PixelViewport/World/CameraRig/Camera3D/EdgeQuad")

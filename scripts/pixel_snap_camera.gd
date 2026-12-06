@@ -41,15 +41,15 @@ func _process(_delta: float) -> void:
 
 		var cam_basis := ideal.basis.orthonormalized()
 		var local := cam_basis.inverse() * ideal.origin
-		var snapped := Vector3(
+		var snapped_local := Vector3(
 			roundf(local.x / texel) * texel,
 			roundf(local.y / texel) * texel,
 			local.z  # depth doesn't affect an orthographic image
 		)
-		ideal.origin = cam_basis * snapped
+		ideal.origin = cam_basis * snapped_local
 
 		# Sub-pixel error in low-res pixels -> screen pixels (screen Y points down).
-		var err := (local - snapped) / texel
+		var err := (local - snapped_local) / texel
 		if container != null:
 			shift = Vector2(-err.x, err.y) * container.stretch_shrink
 

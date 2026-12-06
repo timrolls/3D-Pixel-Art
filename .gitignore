@@ -2,5 +2,8 @@
 .godot/
 /android/
 
-# Godot AI plugin update backups
-addons/.godot_ai_update/
+# Editor plugins (e.g. godot-ai) are installed locally, not part of the project
+addons/
+
+# Local build output
+/Packaged/

@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c5h36g7kabyk" path="res://scenes/basic_test/basic_test.tscn" id="2_basic"]
 [ext_resource type="PackedScene" uid="uid://by40aeu28onv6" path="res://scenes/hex_test/hex_test.tscn" id="3_hex"]
 [ext_resource type="Shader" path="res://shaders/wipe.gdshader" id="4_wipe"]
-[ext_resource type="PackedScene" path="res://scenes/showcase/pass_chip.tscn" id="5_chip"]
-[ext_resource type="Theme" path="res://scenes/showcase/showcase_theme.tres" id="6_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pass_chip.tscn" id="5_chip"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="6_theme"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wipe"]
 shader = ExtResource("4_wipe")
@@ -42,16 +42,16 @@ mouse_filter = 2
 [node name="Shadow" type="ColorRect" parent="UI/Root/Divider"]
 layout_mode = 1
 anchor_bottom = 1.0
-offset_left = 3.0
-offset_right = 9.0
+offset_left = 2.0
+offset_right = 6.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="Line" type="ColorRect" parent="UI/Root/Divider"]
 layout_mode = 1
 anchor_bottom = 1.0
-offset_left = -3.0
-offset_right = 3.0
+offset_left = -2.0
+offset_right = 2.0
 mouse_filter = 2
 color = Color(0.95, 0.92, 0.85, 1)
 
@@ -59,10 +59,10 @@ color = Color(0.95, 0.92, 0.85, 1)
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
-offset_left = -21.0
-offset_top = 138.0
-offset_right = -21.0
-offset_bottom = 138.0
+offset_left = -14.0
+offset_top = 84.0
+offset_right = -14.0
+offset_bottom = 84.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_type_variation = &"TagPanel"
@@ -75,10 +75,10 @@ text = "AFTER"
 [node name="BeforeTag" type="PanelContainer" parent="UI/Root/Divider"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 21.0
-offset_top = 138.0
-offset_right = 21.0
-offset_bottom = 138.0
+offset_left = 14.0
+offset_top = 84.0
+offset_right = 14.0
+offset_bottom = 84.0
 mouse_filter = 2
 theme_type_variation = &"TagPanel"
 
@@ -89,12 +89,12 @@ text = "BEFORE"
 [node name="Chips" type="HBoxContainer" parent="UI/Root"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 36.0
-offset_top = 36.0
-offset_right = 636.0
-offset_bottom = 90.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 524.0
+offset_bottom = 60.0
 mouse_filter = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 10
 
 [node name="Cel" parent="UI/Root/Chips" instance=ExtResource("5_chip")]
 layout_mode = 2
@@ -118,16 +118,16 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 36.0
-offset_top = -45.0
-offset_right = 36.0
-offset_bottom = -45.0
+offset_left = 24.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = -30.0
 grow_vertical = 0
 mouse_filter = 2
 
 [node name="HBox" type="HBoxContainer" parent="UI/Root/StepCard"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="Number" type="Label" parent="UI/Root/StepCard/HBox"]
 unique_name_in_owner = true
@@ -157,7 +157,7 @@ text = "Cel shading"
 
 [node name="StepSubtitle" type="Label" parent="UI/Root/StepCard/HBox/Text"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(780, 0)
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 theme_type_variation = &"SubtitleLabel"
 text = "Light stepped into bands, dithered at the seams"

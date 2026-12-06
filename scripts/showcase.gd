@@ -3,7 +3,7 @@ extends Node
 ##
 ## Two copies of the current test scene run in lockstep under %Stage: "under"
 ## shows the look before a pass, "over" the look after it. `over` is clipped by
-## wipe.gdshader, so sweeping wipe_x reveals the new pass behind a glowing
+## wipe.gdshader, so sweeping wipe_x reveals the new pass behind a divider
 ## divider. Once the wipe finishes, `under` catches up and the wipe resets,
 ## ready for the next pass. Both copies start on the same frame and play the
 ## same animations, so they stay in sync.
@@ -14,26 +14,20 @@ extends Node
 @export var hex_scene: PackedScene
 ## Material put on the "over" copy's SubViewportContainer (wipe.gdshader).
 @export var wipe_material: ShaderMaterial
-## Restart after the outro. Pass `-- --once` on the command line to play once and quit.
+## Restart after the outro. `-- --once` on the command line plays it once and quits.
 @export var loop := true
 ## Where the hex scene's 30 s day/night cycle starts (just after sunrise).
 @export var hex_day_start := 9.0
 
 @export_group("Framing")
-## Output frame size (4:5 Instagram feed post). The showcase always renders this
-## many pixels and letterboxes them into the window; record with a matching
-## --resolution so the frame maps 1:1.
-@export var output_size := Vector2i(1080, 1350)
-## Low-res pixel size per scene. Big pixels survive Instagram compression and
-## phone scaling (at 1080 px wide, 6 = roughly 2 pt per art pixel on a phone).
-@export var basic_pixel_scale := 6
-@export var hex_pixel_scale := 4
+## Low-res pixel size per scene (the container's stretch_shrink).
+@export var basic_pixel_scale := 3
+@export var hex_pixel_scale := 2
 ## Orthographic camera size (visible height in world units) per scene.
-@export var basic_camera_size := 4.8
-@export var hex_camera_size := 5.6
-## The basic scene's camera_pan swing is sized for 16:9; scale it down so a
-## portrait frame keeps the shapes in view (any slow pan still shows crawl).
-@export var basic_pan_scale := 0.3
+@export var basic_camera_size := 4.0
+@export var hex_camera_size := 3.46
+## Scales the basic scene's camera_pan swing (1 = as authored).
+@export var basic_pan_scale := 1.0
 
 # Pass states: [cel, pixel, snap, edges]
 const RAW := [false, false, false, false]
@@ -43,9 +37,9 @@ const SNAP := [true, true, true, false]
 const EDGES := [true, true, true, true]
 
 const WORLD := "PixelViewportContainer/PixelViewport/World/"
-const CARD_X := 36.0
+const CARD_X := 24.0
 ## Gap between the card's bottom edge and the bottom of the frame.
-const CARD_BOTTOM := -45.0
+const CARD_BOTTOM := -30.0
 const CARD_HIDDEN_X := -1200.0
 ## Card slides move in whole steps of this many pixels, like a sprite.
 const CARD_STEP := 8.0
@@ -60,28 +54,7 @@ var _card_tween: Tween
 
 
 func _ready() -> void:
-	_setup_window()
 	_run()
-
-
-## Render exactly output_size regardless of the project's 1280x720 settings.
-## When previewing (F6 in the editor), also resize the window to
-## a 4:5 shape that fits the screen. An embedded game view can't be resized;
-## there the frame is letterboxed instead.
-func _setup_window() -> void:
-	var win := get_window()
-	win.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
-	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
-	win.content_scale_size = output_size
-	# Leave the window alone while Movie Maker is recording (--write-movie), or
-	# when it is already the right size. (--resolution itself isn't visible to
-	# scripts, so it can't be checked directly.)
-	if not Engine.get_write_movie_path().is_empty() or win.size == output_size 			or win.mode != Window.MODE_WINDOWED:
-		return
-	var usable := DisplayServer.screen_get_usable_rect(win.current_screen).size
-	var k := minf(1.0, minf(usable.x * 0.95 / output_size.x, usable.y * 0.9 / output_size.y))
-	win.size = Vector2i((Vector2(output_size) * k).round())
-	win.move_to_center()
 
 
 func _run() -> void:

@@ -3,62 +3,96 @@
 [ext_resource type="Script" uid="uid://yq4u8lwiwmrs" path="res://scripts/demo.gd" id="1_demo"]
 [ext_resource type="PackedScene" uid="uid://by40aeu28onv6" path="res://scenes/hex_test/hex_test.tscn" id="2_hex"]
 [ext_resource type="PackedScene" uid="uid://c5h36g7kabyk" path="res://scenes/basic_test/basic_test.tscn" id="3_basic"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="4_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pass_chip.tscn" id="5_chip"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.03, 0.04, 0.1, 0.72)
-
-[node name="Demo" type="Node" unique_id=786552426 node_paths=PackedStringArray("stage", "status_label", "help_panel")]
+[node name="Demo" type="Node" node_paths=PackedStringArray("stage")]
 script = ExtResource("1_demo")
 scenes = Array[PackedScene]([ExtResource("3_basic"), ExtResource("2_hex")])
 stage = NodePath("Stage")
-status_label = NodePath("UI/HelpPanel/Margin/VBox/Status")
-help_panel = NodePath("UI/HelpPanel")
 
-[node name="Stage" type="Node" parent="." unique_id=233759318]
+[node name="Stage" type="Node" parent="."]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=362347772]
+[node name="UI" type="CanvasLayer" parent="."]
 layer = 10
 
-[node name="HelpPanel" type="PanelContainer" parent="UI" unique_id=435236996]
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 312.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
 
-[node name="Margin" type="MarginContainer" parent="UI/HelpPanel" unique_id=1044352896]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 10
+[node name="Top" type="HBoxContainer" parent="UI/Root"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 824.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_constants/separation = 28
 
-[node name="VBox" type="VBoxContainer" parent="UI/HelpPanel/Margin" unique_id=1887770615]
+[node name="SceneChips" type="HBoxContainer" parent="UI/Root/Top"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 6
+mouse_filter = 2
+theme_override_constants/separation = 10
 
-[node name="Status" type="Label" parent="UI/HelpPanel/Margin/VBox" unique_id=858711340]
+[node name="Basic" parent="UI/Root/Top/SceneChips" instance=ExtResource("5_chip")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
-theme_override_font_sizes/font_size = 18
-text = "1/2  Basic Test   ·   PIXEL ART"
+text = "1 BASIC"
 
-[node name="Controls" type="HBoxContainer" parent="UI/HelpPanel/Margin/VBox" unique_id=1816737786]
+[node name="Hex" parent="UI/Root/Top/SceneChips" instance=ExtResource("5_chip")]
 layout_mode = 2
-theme_override_constants/separation = 14
+text = "2 HEX"
 
-[node name="Keys" type="Label" parent="UI/HelpPanel/Margin/VBox/Controls" unique_id=1293847561]
+[node name="ModeChips" type="HBoxContainer" parent="UI/Root/Top"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "Space
-Tab
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PixelChip" parent="UI/Root/Top/ModeChips" instance=ExtResource("5_chip")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PIXEL ART"
+
+[node name="RawChip" parent="UI/Root/Top/ModeChips" instance=ExtResource("5_chip")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "RAW 3D"
+
+[node name="HelpPanel" type="PanelContainer" parent="UI/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = -30.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Controls" type="HBoxContainer" parent="UI/Root/HelpPanel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Keys" type="Label" parent="UI/Root/HelpPanel/Controls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.25, 1)
+text = "SPACE
+TAB
+1 / 2
 H"
 
-[node name="Descriptions" type="Label" parent="UI/HelpPanel/Margin/VBox/Controls" unique_id=2017364458]
+[node name="Descriptions" type="Label" parent="UI/Root/HelpPanel/Controls"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.88, 1, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"SubtitleLabel"
 text = "pixel art / raw 3D
-switch scene
-hide this panel"
+next scene
+jump to scene
+hide controls"

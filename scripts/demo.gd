@@ -10,12 +10,13 @@ extends Node
 ##   demo_prev_scene      Left
 ##   demo_scene_1/2       1 / 2
 ##   demo_toggle_help     H
+##
+## The UI (demo.tscn) uses the shared pixel-font theme and PassChip scene in
+## scenes/ui/; the lit chips show the current scene and mode.
 
+## Test scenes, in the same order as the chips under %SceneChips.
 @export var scenes: Array[PackedScene] = []
-@export var scene_titles: PackedStringArray = []
 @export var stage: Node
-@export var status_label: Label
-@export var help_panel: Control
 
 var _index := -1
 var _pixel_art := true
@@ -39,7 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"demo_scene_2"):
 		_show_scene(1)
 	elif event.is_action_pressed(&"demo_toggle_help"):
-		help_panel.visible = not help_panel.visible
+		%HelpPanel.visible = not %HelpPanel.visible
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -69,9 +70,10 @@ func _apply_pixel_art() -> void:
 	_update_status()
 
 
+## Light up the chip for the current scene and mode.
 func _update_status() -> void:
-	var title: String = scene_titles[_index] if _index < scene_titles.size() else str(_current.name)
-	status_label.text = "%d/%d  %s   ·   %s" % [
-		_index + 1, scenes.size(), title,
-		"PIXEL ART" if _pixel_art else "RAW 3D",
-	]
+	var chips := %SceneChips.get_children()
+	for i in chips.size():
+		chips[i].set_active(i == _index)
+	%PixelChip.set_active(_pixel_art)
+	%RawChip.set_active(not _pixel_art)

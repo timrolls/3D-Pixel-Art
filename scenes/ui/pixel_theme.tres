@@ -4,51 +4,69 @@
 [ext_resource type="FontFile" uid="uid://2elwmts1yh1p" path="res://assets/fonts/m6x11.ttf" id="2_m6x11"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
-content_margin_left = 24.0
-content_margin_top = 15.0
-content_margin_right = 30.0
-content_margin_bottom = 21.0
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
 bg_color = Color(0.04, 0.05, 0.1, 0.92)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.95, 0.92, 0.85, 1)
-shadow_color = Color(0, 0, 0, 0.85)
-shadow_size = 1
-shadow_offset = Vector2(9, 9)
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag"]
-content_margin_left = 12.0
-content_margin_top = 0.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(0.04, 0.05, 0.1, 0.92)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 border_color = Color(0.95, 0.92, 0.85, 1)
 shadow_color = Color(0, 0, 0, 0.85)
 shadow_size = 1
 shadow_offset = Vector2(6, 6)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.04, 0.05, 0.1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.92, 0.85, 1)
+shadow_color = Color(0, 0, 0, 0.85)
+shadow_size = 1
+shadow_offset = Vector2(4, 4)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag_active"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.62, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.92, 0.85, 1)
+shadow_color = Color(0, 0, 0, 0.85)
+shadow_size = 1
+shadow_offset = Vector2(4, 4)
+anti_aliasing = false
+
 [resource]
 default_font = ExtResource("1_m5x7")
-default_font_size = 48
+default_font_size = 32
 Label/colors/font_color = Color(0.95, 0.92, 0.85, 1)
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_box")
 TagPanel/base_type = &"PanelContainer"
 TagPanel/styles/panel = SubResource("StyleBoxFlat_tag")
+TagPanelActive/base_type = &"PanelContainer"
+TagPanelActive/styles/panel = SubResource("StyleBoxFlat_tag_active")
 TitleLabel/base_type = &"Label"
-TitleLabel/font_sizes/font_size = 48
+TitleLabel/font_sizes/font_size = 32
 TitleLabel/fonts/font = ExtResource("2_m6x11")
 NumberLabel/base_type = &"Label"
 NumberLabel/colors/font_color = Color(1, 0.62, 0.25, 1)
-NumberLabel/font_sizes/font_size = 96
+NumberLabel/font_sizes/font_size = 64
 NumberLabel/fonts/font = ExtResource("2_m6x11")
 SubtitleLabel/base_type = &"Label"
 SubtitleLabel/colors/font_color = Color(0.7, 0.75, 0.9, 1)
-SubtitleLabel/font_sizes/font_size = 48
+SubtitleLabel/font_sizes/font_size = 32

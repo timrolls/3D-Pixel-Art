@@ -44,6 +44,8 @@ const EDGES := [true, true, true, true]
 
 const WORLD := "PixelViewportContainer/PixelViewport/World/"
 const CARD_X := 36.0
+## Gap between the card's bottom edge and the bottom of the frame.
+const CARD_BOTTOM := -45.0
 const CARD_HIDDEN_X := -1200.0
 ## Card slides move in whole steps of this many pixels, like a sprite.
 const CARD_STEP := 8.0
@@ -313,7 +315,7 @@ func _show_card(number: String, title: String, subtitle: String) -> void:
 		%StepSubtitle.text = subtitle
 		%StepTitle.visible_characters = 0
 		%StepSubtitle.visible_characters = 0
-		%StepCard.reset_size())  # shrink-wrap to the new text (grows upward)
+		_fit_card())
 	_card_tween.tween_method(_set_card_x, CARD_HIDDEN_X, CARD_X, 0.22) 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	_card_tween.tween_property(%StepTitle, "visible_characters", title.length(), title.length() / CHARS_PER_SEC)
 	_card_tween.tween_property(%StepSubtitle, "visible_characters", subtitle.length(), subtitle.length() / CHARS_PER_SEC)
@@ -324,6 +326,16 @@ func _hide_card() -> void:
 		_card_tween.kill()
 	_card_tween = create_tween()
 	_card_tween.tween_method(_set_card_x, %StepCard.position.x, CARD_HIDDEN_X, 0.25) 		.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+
+
+## Shrink-wrap the card to its text with its bottom edge pinned, so it grows
+## upward. (reset_size() keeps the top fixed instead, which made the card
+## creep up the screen whenever the text got shorter.)
+func _fit_card() -> void:
+	var card: Control = %StepCard
+	card.offset_bottom = CARD_BOTTOM
+	card.offset_top = CARD_BOTTOM
+	card.offset_right = card.offset_left
 
 
 ## Card position snapped to CARD_STEP so the slide moves in visible steps.

@@ -7,3 +7,6 @@ addons/
 
 # Local build output
 /Packaged/
+
+# Local export settings
+export_presets.cfg

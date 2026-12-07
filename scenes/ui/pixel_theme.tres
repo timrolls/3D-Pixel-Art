@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://dadngip7c3hu4"]
 
 [ext_resource type="FontFile" uid="uid://jb1whcuxnuk4" path="res://assets/fonts/m5x7.ttf" id="1_m5x7"]
 [ext_resource type="FontFile" uid="uid://2elwmts1yh1p" path="res://assets/fonts/m6x11.ttf" id="2_m6x11"]
@@ -55,7 +55,14 @@ anti_aliasing = false
 default_font = ExtResource("1_m5x7")
 default_font_size = 32
 Label/colors/font_color = Color(0.95, 0.92, 0.85, 1)
+NumberLabel/base_type = &"Label"
+NumberLabel/colors/font_color = Color(1, 0.62, 0.25, 1)
+NumberLabel/font_sizes/font_size = 64
+NumberLabel/fonts/font = ExtResource("2_m6x11")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_box")
+SubtitleLabel/base_type = &"Label"
+SubtitleLabel/colors/font_color = Color(0.7, 0.75, 0.9, 1)
+SubtitleLabel/font_sizes/font_size = 32
 TagPanel/base_type = &"PanelContainer"
 TagPanel/styles/panel = SubResource("StyleBoxFlat_tag")
 TagPanelActive/base_type = &"PanelContainer"
@@ -63,10 +70,3 @@ TagPanelActive/styles/panel = SubResource("StyleBoxFlat_tag_active")
 TitleLabel/base_type = &"Label"
 TitleLabel/font_sizes/font_size = 32
 TitleLabel/fonts/font = ExtResource("2_m6x11")
-NumberLabel/base_type = &"Label"
-NumberLabel/colors/font_color = Color(1, 0.62, 0.25, 1)
-NumberLabel/font_sizes/font_size = 64
-NumberLabel/fonts/font = ExtResource("2_m6x11")
-SubtitleLabel/base_type = &"Label"
-SubtitleLabel/colors/font_color = Color(0.7, 0.75, 0.9, 1)
-SubtitleLabel/font_sizes/font_size = 32

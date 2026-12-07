@@ -2,7 +2,7 @@
 .godot/
 /android/
 
-# Editor plugins (e.g. godot-ai) are installed locally, not part of the project
+# Editor plugins are installed locally, not part of the project
 addons/
 
 # Local build output

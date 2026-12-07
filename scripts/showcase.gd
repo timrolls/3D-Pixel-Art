@@ -58,6 +58,12 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	# Compile every shader variant behind the opening black frame so the
+	# timeline doesn't hitch the first time a look or scene appears.
+	var warm: Array[Node] = [basic_scene.instantiate(), hex_scene.instantiate()]
+	await ShaderWarmup.warm(%Stage, warm)
+	for inst in warm:
+		inst.free()
 	while true:
 		await _play_once()
 		# `-- --once` on the command line: play once and quit on the final black

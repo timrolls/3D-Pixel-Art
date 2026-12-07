@@ -1,6 +1,6 @@
 # 3D Pixel Art in Godot 4
 
-A pipeline that renders 3D scenes as stable, crisp pixel art in **Godot 4.7, GL Compatibility renderer** (it also works on Forward+). It has four passes:
+A pipeline that mimics a stable, crisp pixel art look on 3D scenes in Godot 4.7, GL Compatibility renderer (it also works on Forward+). It has four passes:
 
 1. **Cel shading**: a toon material steps the light into bands, with a world-anchored 2×2 dither at the band seams.
 2. **Pixelation**: the scene renders into a low-res `SubViewport` that is scaled up with nearest-neighbour filtering.
@@ -8,8 +8,6 @@ A pipeline that renders 3D scenes as stable, crisp pixel art in **Godot 4.7, GL 
 4. **Edge pass**: a full-screen quad inside the low-res viewport reconstructs normals from depth. It draws 1-pixel outlines on silhouettes and lit highlights (diffuse, Blinn specular, shadow-aware) on convex creases.
 
 ## Scenes
-
-All scenes run at 1280×720.
 
 | Scene | What it is |
 |---|---|

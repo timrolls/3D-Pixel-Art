@@ -13,6 +13,11 @@ extends Node
 ##
 ## The UI (demo.tscn) uses the shared pixel-font theme and PassChip scene in
 ## scenes/ui/; the lit chips show the current scene and mode.
+##
+## To avoid hitches (notably on the web), every scene is instanced once at
+## startup and warmed up behind %Loading (ShaderWarmup compiles all of its
+## shader variants). Switching scenes then swaps those instances in and out
+## instead of re-instancing.
 
 ## Test scenes, in the same order as the chips under %SceneChips.
 @export var scenes: Array[PackedScene] = []
@@ -21,13 +26,34 @@ extends Node
 var _index := -1
 var _pixel_art := true
 var _current: Node
+var _instances: Array[Node] = []
+var _loaded := false
 
 
 func _ready() -> void:
+	%Loading.show()
+	# Let the loading cover reach the screen before the heavy first frames.
+	await RenderingServer.frame_post_draw
+	for packed in scenes:
+		_instances.append(packed.instantiate())
+	await ShaderWarmup.warm(stage, _instances)
 	_show_scene(0)
+	_loaded = true
+	await RenderingServer.frame_post_draw
+	create_tween().tween_property(%Loading, "modulate:a", 0.0, 0.3)
+	%Loading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _exit_tree() -> void:
+	# Free the cached scenes that aren't currently in the tree.
+	for inst in _instances:
+		if is_instance_valid(inst) and not inst.is_inside_tree():
+			inst.free()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not _loaded:
+		return
 	if event.is_action_pressed(&"demo_toggle_effects"):
 		_pixel_art = not _pixel_art
 		_apply_pixel_art()
@@ -47,16 +73,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_scene(index: int) -> void:
-	if scenes.is_empty():
+	if _instances.is_empty():
 		return
-	index = wrapi(index, 0, scenes.size())
+	index = wrapi(index, 0, _instances.size())
 	if index == _index and _current != null:
 		return
 	_index = index
 	if _current != null:
 		stage.remove_child(_current)
-		_current.queue_free()
-	_current = scenes[_index].instantiate()
+	_current = _instances[_index]
 	stage.add_child(_current)
 	_apply_pixel_art()
 

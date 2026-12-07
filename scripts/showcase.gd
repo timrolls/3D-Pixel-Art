@@ -21,7 +21,7 @@ extends Node
 
 @export_group("Framing")
 ## Low-res pixel size per scene (the container's stretch_shrink).
-@export var basic_pixel_scale := 3
+@export var basic_pixel_scale := 4
 @export var hex_pixel_scale := 2
 ## Orthographic camera size (visible height in world units) per scene.
 @export var basic_camera_size := 4.0

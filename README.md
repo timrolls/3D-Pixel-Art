@@ -49,4 +49,4 @@ YourScene (Node)
 ## Credits
 
 - [Kenney Hexagon Kit](https://kenney.nl/assets/hexagon-kit) by Kenney (CC0)
-- Pixel fonts m3x6, m5x7, m6x11 by [Daniel Linssen](https://managore.itch.io/), and Pixel Operator by Jayvee Enaguas.
+- Pixel fonts m5x7 and m6x11 by [Daniel Linssen](https://managore.itch.io/)

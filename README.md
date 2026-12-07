@@ -2,7 +2,9 @@
 
 ![Showcase: each pass is wiped in on the basic scene, ending in a before/after split](docs/showcase.gif)
 
-A pipeline that mimics a stable, crisp pixel art look on 3D scenes in Godot 4.7, GL Compatibility renderer (it also works on Forward+). It has four passes:
+A pipeline that mimics a stable, crisp pixel art look on 3D scenes in Godot 4.7, GL Compatibility renderer (it also works on Forward+). 
+
+It has four passes:
 
 1. **Cel shading**: a toon material steps the light into bands, with a world-anchored 2×2 dither at the band seams.
 2. **Pixelation**: the scene renders into a low-res `SubViewport` that is scaled up with nearest-neighbour filtering.
